@@ -1,0 +1,9 @@
+quimica,fuente_fuera,formato,celdas,ciclos,rmse,rmse_base,le_gana
+NMC,ISU-ILCC,pouch laboratorio,162,1681,8.714,7.439,False
+NMC,LG-E71A,pouch automotriz,3,832,11.298,13.092,True
+NMC,Tongji,18650,51,18357,7.172,4.524,False
+NMC,UConn-ILCC,18650,44,839,8.671,7.236,False
+NMC,XJTU,18650,39,2125,11.279,4.359,False
+LFP,Ampere-Lyon,18650,20,41113,12.379,10.733,False
+LFP,HUST,18650,77,33037,3.542,7.031,True
+LFP,MIT-Stanford,18650,130,6914,10.274,6.96,False

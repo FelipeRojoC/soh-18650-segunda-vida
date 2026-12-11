@@ -1,0 +1,13 @@
+quimica,fuente,formato,celdas,ciclos,rmse,mae,p90_error_abs
+NMC,ISU-ILCC,pouch laboratorio,162,5043,6.15,4.88,10.17
+NMC,LG-E71A,pouch automotriz,3,2496,7.09,6.34,10.18
+NMC,Tongji,18650,51,55071,1.6,1.08,2.25
+NMC,UConn-ILCC,18650,44,2517,1.67,1.4,2.62
+NMC,XJTU,18650,39,6375,1.61,1.26,2.6
+NMC,"TODO, tramo alto 85-70",,298,67968,2.06,1.32,2.9
+NMC,"TODO, tramo bajo 70-60",,126,3534,7.38,6.27,10.91
+LFP,Ampere-Lyon,18650,20,123339,2.19,1.65,3.59
+LFP,HUST,18650,77,99111,2.51,1.97,4.15
+LFP,MIT-Stanford,18650,130,20742,1.53,1.14,2.36
+LFP,"TODO, tramo alto 85-70",,227,191244,2.38,1.82,3.96
+LFP,"TODO, tramo bajo 70-60",,20,51948,1.85,1.42,3.01

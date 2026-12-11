@@ -1,0 +1,11 @@
+pregunta,caso,celdas,ciclos,valor,p90
+1. celda nueva del mismo formato,18650,134.0,63963.0,1.6011,2.3354
+1. celda nueva del mismo formato,pouch,165.0,7539.0,6.4771,10.1808
+2. dejar el formato fuera,pouch fuera,165.0,2513.0,10.2527,9.8784
+2. dejar el formato fuera,18650 fuera,134.0,21321.0,12.1958,7.3671
+3. efecto del pouch sobre las 18650,con pouch,134.0,63963.0,1.6011,
+3. efecto del pouch sobre las 18650,sin pouch,134.0,63963.0,1.6152,
+4. escala de la variable,voltaje_medio_descarga_V,,,3.261,3.7363
+4. escala de la variable,pendiente_dvdt_media,,,0.0033,0.0002
+4. escala de la variable,pendiente_dvdt_max,,,0.238,0.0226
+4. escala de la variable,c_rate_carga,,,0.4998,0.2

@@ -1,0 +1,17 @@
+conjunto,quimica,modelo,media,mediana,desv,minimo,maximo
+con ISU,LFP,Linea base,6.832,6.785,0.244,6.497,7.225
+con ISU,LFP,Random Forest,2.543,2.503,0.174,2.321,2.843
+con ISU,LFP,Regresion lineal,5.438,5.454,0.12,5.22,5.593
+con ISU,LFP,XGBoost,2.271,2.244,0.209,2.019,2.637
+con ISU,NMC,Linea base,4.943,4.675,0.763,4.402,6.438
+con ISU,NMC,Random Forest,2.507,2.337,0.613,1.811,3.55
+con ISU,NMC,Regresion lineal,301.582,4.478,615.186,4.295,1496.275
+con ISU,NMC,XGBoost,2.53,2.339,0.582,1.87,3.62
+sin ISU,LFP,Linea base,6.832,6.785,0.244,6.497,7.225
+sin ISU,LFP,Random Forest,2.543,2.503,0.174,2.321,2.843
+sin ISU,LFP,Regresion lineal,5.438,5.454,0.12,5.22,5.593
+sin ISU,LFP,XGBoost,2.271,2.244,0.209,2.019,2.637
+sin ISU,NMC,Linea base,4.692,4.411,0.887,4.043,6.404
+sin ISU,NMC,Random Forest,1.967,1.513,0.815,1.207,3.31
+sin ISU,NMC,Regresion lineal,318.661,4.259,651.04,3.957,1578.461
+sin ISU,NMC,XGBoost,2.025,1.539,0.866,1.203,3.595

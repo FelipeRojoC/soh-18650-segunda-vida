@@ -1,0 +1,174 @@
+# -*- coding: utf-8 -*-
+"""
+estimar_soh.py  ·  Herramienta de estimacion de estado de salud
+Proyecto Capstone, Felipe Rojo Cortes, UCN
+
+QUE HACE
+    Lee el archivo que exporta el ciclador despues de UN ciclo de carga y
+    descarga, calcula las variables, carga el modelo entrenado y entrega el
+    estado de salud estimado, su margen y el destino sugerido.
+
+USO
+    python3 herramienta/estimar_soh.py --archivo ciclo.csv --quimica NMC --nominal 2.0
+    python3 herramienta/estimar_soh.py --demo                 # corre un ejemplo real
+    python3 herramienta/estimar_soh.py --archivo c.csv --quimica LFP --nominal 1.1 \
+            --col-tiempo "Test_Time" --col-voltaje "Voltage" --col-corriente "Current"
+
+QUE ESPERA EL ARCHIVO
+    Una fila por muestra, con al menos tres columnas, tiempo en segundos,
+    voltaje en voltios y corriente en amperios, positiva en carga y negativa
+    en descarga. El ciclo tiene que incluir la carga y la descarga completas.
+
+LO QUE NO HACE, Y HAY QUE SABERLO
+    No certifica la celda. El margen es de 2,3 a 4,2 puntos de salud, asi que
+    una celda estimada en 72 puede estar en 68. Sirve para decidir a que celda
+    se le hace el ensayo completo, no para reemplazarlo.
+    Y no sirve con celdas de un proveedor que no este representado en el
+    entrenamiento. Para eso hay que recalibrar, ver recalibrar.py
+"""
+import argparse, json, os, sys
+import numpy as np
+import pandas as pd
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+MODELOS = os.path.join(RAIZ, "modelos")
+
+# margen medido, percentil 90 del error absoluto en celdas 18650 nunca vistas
+MARGEN = {"NMC": 2.6, "LFP": 4.2}
+DESTINOS = [(85, None, "Reutilizable directo"),
+            (70, 85, "Uso condicionado, operar entre 20% y 80%"),
+            (60, 70, "Uso condicionado con seguimiento"),
+            (None, 60, "Reciclaje")]
+
+
+def definiciones_etl():
+    """Toma features_ciclo del notebook de la ETL ejecutando su celda, para que
+    la herramienta no se desincronice si la definicion cambia."""
+    nb = json.load(open(os.path.join(RAIZ, "notebooks", "ETL_CP_FelipeRojo.ipynb"), encoding="utf-8"))
+    G = {"display": lambda x: None}
+    for marca in ("TOL_CV_V = ", "def features_ciclo"):
+        i = next((k for k, c in enumerate(nb["cells"])
+                  if c["cell_type"] == "code" and marca in "".join(c["source"])), None)
+        if i is None:
+            sys.exit(f"ERROR, no se encontro '{marca}' en el notebook de la ETL")
+        exec("".join(nb["cells"][i]["source"]), G)
+    return G["features_ciclo"], G["TOL_CV_V"], G["SALTO_MAX_S"]
+
+
+def leer(ruta, c_t, c_v, c_i):
+    for sep in (",", ";", "\t"):
+        try:
+            d = pd.read_csv(ruta, sep=sep)
+            if len(d.columns) >= 3:
+                break
+        except Exception:
+            continue
+    else:
+        sys.exit(f"ERROR, no se pudo leer {ruta}")
+    faltan = [c for c in (c_t, c_v, c_i) if c not in d.columns]
+    if faltan:
+        sys.exit(f"ERROR, faltan columnas {faltan}.\nEl archivo tiene {list(d.columns)[:12]}")
+    x = d[[c_t, c_v, c_i]].copy()
+    x.columns = ["t_s", "V", "I_A"]
+    x = x.apply(pd.to_numeric, errors="coerce").dropna().sort_values("t_s")
+    x = x[np.concatenate([[True], np.diff(x.t_s.to_numpy()) > 0])]
+    x["T_C"] = np.nan
+    return x
+
+
+def variables(x, quimica, nominal, features_ciclo, TOL_CV_V, SALTO_MAX_S):
+    f = features_ciclo(x, quimica)
+    t, V, I = x.t_s.to_numpy(), x.V.to_numpy(float), x.I_A.to_numpy(float)
+    car = I > 0
+    if car.sum() >= 10:
+        Vc, Ic, tc = V[car], I[car], t[car]
+        cv = Vc >= Vc.max() - TOL_CV_V
+        cc = ~cv
+        if cc.sum() >= 4:
+            icc = float(np.median(Ic[cc]))
+            if icc > 0:
+                f["c_rate_carga"] = icc / nominal
+                if cv.sum() > 1:
+                    dt = np.diff(tc[cv]); im = 0.5 * (Ic[cv][1:] + Ic[cv][:-1])
+                    ok = dt <= SALTO_MAX_S
+                    f["q_cv_frac"] = float((im * dt)[ok].sum()) / 3600.0 / nominal
+    return f
+
+
+def destino(soh):
+    for lo, hi, nom in DESTINOS:
+        if (lo is None or soh >= lo) and (hi is None or soh < hi):
+            return nom
+    return "fuera de rango"
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Estima el estado de salud de una celda")
+    ap.add_argument("--archivo"); ap.add_argument("--quimica", choices=["NMC", "LFP"])
+    ap.add_argument("--nominal", type=float, help="capacidad nominal de placa, en Ah")
+    ap.add_argument("--col-tiempo", default="t_s"); ap.add_argument("--col-voltaje", default="V")
+    ap.add_argument("--col-corriente", default="I_A")
+    ap.add_argument("--demo", action="store_true", help="corre un ejemplo con datos reales")
+    a = ap.parse_args()
+
+    import joblib
+    if a.demo:
+        return demo(joblib)
+    if not (a.archivo and a.quimica and a.nominal):
+        ap.error("hacen falta --archivo, --quimica y --nominal, o bien --demo")
+
+    features_ciclo, TOL, SALTO = definiciones_etl()
+    x = leer(a.archivo, a.col_tiempo, a.col_voltaje, a.col_corriente)
+    print(f"leidas {len(x)} muestras, de {x.t_s.min():.0f} a {x.t_s.max():.0f} s")
+    f = variables(x, a.quimica, a.nominal, features_ciclo, TOL, SALTO)
+
+    p = joblib.load(os.path.join(MODELOS, f"modelo_final_{a.quimica}.joblib"))
+    vs = p["variables"]
+    faltan = [v for v in vs if v not in f or not np.isfinite(f.get(v, np.nan))]
+    if faltan:
+        print(f"\nERROR, no se pudieron calcular estas variables  {faltan}")
+        print("Revisa que el ciclo incluya la carga y la descarga completas.")
+        sys.exit(1)
+    fila = pd.DataFrame([{v: f[v] for v in vs}])
+    soh = float(p["modelo"].predict(fila)[0])
+    m = MARGEN[a.quimica]
+    informe(a.quimica, vs, fila, soh, m)
+
+
+def informe(quimica, vs, fila, soh, m):
+    print("\n" + "=" * 62)
+    print(f"  ESTADO DE SALUD ESTIMADO     {soh:5.1f} %")
+    print(f"  Margen, 9 de cada 10 casos   entre {soh-m:.1f} y {soh+m:.1f} %")
+    print(f"  Destino sugerido             {destino(soh)}")
+    print("=" * 62)
+    print("\n  variables calculadas")
+    for v in vs:
+        print(f"    {v:28} {fila[v].iloc[0]:12.5g}")
+    print("\n  AVISOS")
+    print("    Esta estimacion NO certifica la celda. Para certificar hace falta")
+    print("    el ensayo completo de capacidad.")
+    print(f"    Vale solo si la celda viene de un proveedor representado en el")
+    print(f"    entrenamiento. Si no, recalibra con celdas propias.")
+    if soh > 85 or soh < 60:
+        print("    OJO, la estimacion cae fuera de la ventana 85 a 60 % en que se")
+        print("    entreno el modelo, asi que es menos confiable.")
+
+
+def demo(joblib):
+    print("MODO DEMOSTRACION, con una celda real del conjunto\n")
+    d = pd.read_csv(os.path.join(RAIZ, "datos", "datasetglobal.csv"), low_memory=False)
+    for q in ("NMC", "LFP"):
+        p = joblib.load(os.path.join(MODELOS, f"modelo_final_{q}.joblib"))
+        vs = p["variables"]
+        g = d[(d.quimica == q)].dropna(subset=vs + ["soh_pct"])
+        s = g.sample(1, random_state=7).iloc[0]
+        fila = pd.DataFrame([{v: s[v] for v in vs}])
+        soh = float(p["modelo"].predict(fila)[0])
+        print(f"--- {q}, celda {s.celda} de {s.fuente}, ciclo {int(s.ciclo)} ---")
+        print(f"    valor real de laboratorio  {s.soh_pct:.1f} %")
+        informe(q, vs, fila, soh, MARGEN[q])
+        print()
+
+
+if __name__ == "__main__":
+    main()

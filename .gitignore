@@ -1,0 +1,14 @@
+# datos crudos, pesan alrededor de 220 GB
+descargas/
+salida_notebook/
+respaldos/
+respaldos_documentos/
+
+# entorno
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# sistema
+.DS_Store

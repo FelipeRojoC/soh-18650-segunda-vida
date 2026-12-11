@@ -1,0 +1,253 @@
+quimica,metodo,umbral,mal_pct,acepta_de_mas,rechaza_de_mas
+NMC,A ciegas,62.5,1.494,1.494,0.0
+NMC,A ciegas,63.0,1.838,1.838,0.0
+NMC,A ciegas,63.5,2.266,2.266,0.0
+NMC,A ciegas,64.0,2.559,2.559,0.0
+NMC,A ciegas,64.5,2.723,2.723,0.0
+NMC,A ciegas,65.0,2.887,2.887,0.0
+NMC,A ciegas,65.5,3.05,3.05,0.0
+NMC,A ciegas,66.0,3.226,3.226,0.0
+NMC,A ciegas,66.5,3.415,3.415,0.0
+NMC,A ciegas,67.0,3.663,3.663,0.0
+NMC,A ciegas,67.5,3.847,3.847,0.0
+NMC,A ciegas,68.0,4.095,4.095,0.0
+NMC,A ciegas,68.5,4.322,4.322,0.0
+NMC,A ciegas,69.0,4.523,4.523,0.0
+NMC,A ciegas,69.5,4.737,4.737,0.0
+NMC,A ciegas,70.0,4.943,4.943,0.0
+NMC,A ciegas,70.5,5.169,5.169,0.0
+NMC,A ciegas,71.0,5.442,5.442,0.0
+NMC,A ciegas,71.5,5.861,5.861,0.0
+NMC,A ciegas,72.0,8.316,8.316,0.0
+NMC,A ciegas,72.5,10.888,10.888,0.0
+NMC,A ciegas,73.0,13.573,13.573,0.0
+NMC,A ciegas,73.5,16.443,16.443,0.0
+NMC,A ciegas,74.0,19.25,19.25,0.0
+NMC,A ciegas,74.5,22.124,22.124,0.0
+NMC,A ciegas,75.0,25.002,25.002,0.0
+NMC,A ciegas,75.5,27.792,27.792,0.0
+NMC,A ciegas,76.0,30.603,30.603,0.0
+NMC,A ciegas,76.5,33.658,33.658,0.0
+NMC,A ciegas,77.0,36.708,36.708,0.0
+NMC,A ciegas,77.5,39.767,39.767,0.0
+NMC,A ciegas,78.0,42.834,42.834,0.0
+NMC,A ciegas,78.5,54.014,3.345,50.669
+NMC,A ciegas,79.0,50.629,0.0,50.629
+NMC,A ciegas,79.5,47.252,0.0,47.252
+NMC,A ciegas,80.0,43.702,0.0,43.702
+NMC,A ciegas,80.5,39.54,0.0,39.54
+NMC,A ciegas,81.0,35.231,0.0,35.231
+NMC,A ciegas,81.5,30.968,0.0,30.968
+NMC,A ciegas,82.0,26.693,0.0,26.693
+NMC,A ciegas,82.5,22.468,0.0,22.468
+NMC,A ciegas,83.0,18.104,0.0,18.104
+NMC,Por el historial,62.5,1.494,1.494,0.0
+NMC,Por el historial,63.0,1.838,1.838,0.0
+NMC,Por el historial,63.5,2.266,2.266,0.0
+NMC,Por el historial,64.0,2.559,2.559,0.0
+NMC,Por el historial,64.5,2.723,2.723,0.0
+NMC,Por el historial,65.0,2.887,2.887,0.0
+NMC,Por el historial,65.5,3.057,3.049,0.008
+NMC,Por el historial,66.0,3.257,3.224,0.034
+NMC,Por el historial,66.5,3.45,3.411,0.039
+NMC,Por el historial,67.0,3.696,3.656,0.041
+NMC,Por el historial,67.5,3.898,3.836,0.062
+NMC,Por el historial,68.0,4.239,4.061,0.178
+NMC,Por el historial,68.5,4.499,4.259,0.241
+NMC,Por el historial,69.0,4.706,4.419,0.287
+NMC,Por el historial,69.5,4.88,4.53,0.35
+NMC,Por el historial,70.0,5.138,4.717,0.421
+NMC,Por el historial,70.5,5.763,4.888,0.875
+NMC,Por el historial,71.0,7.035,5.081,1.954
+NMC,Por el historial,71.5,7.923,5.222,2.701
+NMC,Por el historial,72.0,9.766,7.06,2.706
+NMC,Por el historial,72.5,11.611,8.633,2.978
+NMC,Por el historial,73.0,13.32,9.973,3.347
+NMC,Por el historial,73.5,14.525,10.007,4.519
+NMC,Por el historial,74.0,13.875,8.249,5.626
+NMC,Por el historial,74.5,13.997,7.889,6.108
+NMC,Por el historial,75.0,14.039,7.477,6.562
+NMC,Por el historial,75.5,14.249,7.814,6.435
+NMC,Por el historial,76.0,14.797,8.638,6.159
+NMC,Por el historial,76.5,15.511,9.307,6.204
+NMC,Por el historial,77.0,16.307,10.019,6.288
+NMC,Por el historial,77.5,17.416,10.663,6.754
+NMC,Por el historial,78.0,17.195,8.679,8.516
+NMC,Por el historial,78.5,16.022,6.902,9.12
+NMC,Por el historial,79.0,16.36,6.214,10.147
+NMC,Por el historial,79.5,14.415,3.98,10.435
+NMC,Por el historial,80.0,13.595,3.927,9.668
+NMC,Por el historial,80.5,13.254,4.383,8.871
+NMC,Por el historial,81.0,14.067,5.184,8.882
+NMC,Por el historial,81.5,14.579,4.032,10.547
+NMC,Por el historial,82.0,14.272,2.81,11.463
+NMC,Por el historial,82.5,15.96,2.257,13.703
+NMC,Por el historial,83.0,16.556,1.062,15.495
+NMC,Con la herramienta,62.5,1.477,1.368,0.109
+NMC,Con la herramienta,63.0,1.82,1.664,0.155
+NMC,Con la herramienta,63.5,2.214,2.024,0.19
+NMC,Con la herramienta,64.0,2.452,2.235,0.217
+NMC,Con la herramienta,64.5,2.576,2.34,0.236
+NMC,Con la herramienta,65.0,2.682,2.433,0.249
+NMC,Con la herramienta,65.5,2.772,2.503,0.269
+NMC,Con la herramienta,66.0,2.922,2.6,0.322
+NMC,Con la herramienta,66.5,3.082,2.727,0.355
+NMC,Con la herramienta,67.0,3.292,2.88,0.413
+NMC,Con la herramienta,67.5,3.46,2.954,0.506
+NMC,Con la herramienta,68.0,3.547,3.025,0.522
+NMC,Con la herramienta,68.5,3.682,3.117,0.565
+NMC,Con la herramienta,69.0,3.842,3.173,0.669
+NMC,Con la herramienta,69.5,3.972,3.215,0.757
+NMC,Con la herramienta,70.0,4.088,3.228,0.86
+NMC,Con la herramienta,70.5,3.671,2.766,0.905
+NMC,Con la herramienta,71.0,3.836,2.811,1.025
+NMC,Con la herramienta,71.5,4.171,2.975,1.196
+NMC,Con la herramienta,72.0,5.649,3.555,2.094
+NMC,Con la herramienta,72.5,7.102,4.306,2.796
+NMC,Con la herramienta,73.0,7.744,4.473,3.271
+NMC,Con la herramienta,73.5,7.969,4.435,3.534
+NMC,Con la herramienta,74.0,8.163,4.445,3.719
+NMC,Con la herramienta,74.5,8.309,4.538,3.771
+NMC,Con la herramienta,75.0,8.302,4.652,3.65
+NMC,Con la herramienta,75.5,8.714,5.136,3.579
+NMC,Con la herramienta,76.0,9.338,5.431,3.908
+NMC,Con la herramienta,76.5,9.768,5.517,4.25
+NMC,Con la herramienta,77.0,9.951,5.614,4.337
+NMC,Con la herramienta,77.5,9.772,5.505,4.267
+NMC,Con la herramienta,78.0,9.986,5.4,4.586
+NMC,Con la herramienta,78.5,9.888,5.313,4.575
+NMC,Con la herramienta,79.0,9.769,5.336,4.433
+NMC,Con la herramienta,79.5,10.439,5.719,4.72
+NMC,Con la herramienta,80.0,10.954,6.082,4.871
+NMC,Con la herramienta,80.5,11.59,6.565,5.025
+NMC,Con la herramienta,81.0,12.33,6.721,5.608
+NMC,Con la herramienta,81.5,12.665,6.457,6.208
+NMC,Con la herramienta,82.0,12.239,5.801,6.438
+NMC,Con la herramienta,82.5,12.131,5.315,6.817
+NMC,Con la herramienta,83.0,11.938,4.668,7.27
+LFP,A ciegas,62.5,4.912,4.912,0.0
+LFP,A ciegas,63.0,5.972,5.972,0.0
+LFP,A ciegas,63.5,7.054,7.054,0.0
+LFP,A ciegas,64.0,8.08,8.08,0.0
+LFP,A ciegas,64.5,9.792,9.792,0.0
+LFP,A ciegas,65.0,10.708,10.708,0.0
+LFP,A ciegas,65.5,11.588,11.588,0.0
+LFP,A ciegas,66.0,12.734,12.734,0.0
+LFP,A ciegas,66.5,13.832,13.832,0.0
+LFP,A ciegas,67.0,14.77,14.77,0.0
+LFP,A ciegas,67.5,15.868,15.868,0.0
+LFP,A ciegas,68.0,16.871,16.871,0.0
+LFP,A ciegas,68.5,18.068,18.068,0.0
+LFP,A ciegas,69.0,19.005,19.005,0.0
+LFP,A ciegas,69.5,20.203,20.203,0.0
+LFP,A ciegas,70.0,21.361,21.361,0.0
+LFP,A ciegas,70.5,22.735,22.735,0.0
+LFP,A ciegas,71.0,23.849,23.849,0.0
+LFP,A ciegas,71.5,24.904,24.904,0.0
+LFP,A ciegas,72.0,25.854,25.854,0.0
+LFP,A ciegas,72.5,27.118,27.118,0.0
+LFP,A ciegas,73.0,27.778,27.778,0.0
+LFP,A ciegas,73.5,29.231,29.231,0.0
+LFP,A ciegas,74.0,31.972,31.972,0.0
+LFP,A ciegas,74.5,34.34,34.34,0.0
+LFP,A ciegas,75.0,36.522,36.522,0.0
+LFP,A ciegas,75.5,39.426,39.426,0.0
+LFP,A ciegas,76.0,52.979,17.537,35.442
+LFP,A ciegas,76.5,54.678,0.0,54.678
+LFP,A ciegas,77.0,51.855,0.0,51.855
+LFP,A ciegas,77.5,49.312,0.0,49.312
+LFP,A ciegas,78.0,47.124,0.0,47.124
+LFP,A ciegas,78.5,44.588,0.0,44.588
+LFP,A ciegas,79.0,41.637,0.0,41.637
+LFP,A ciegas,79.5,38.872,0.0,38.872
+LFP,A ciegas,80.0,36.007,0.0,36.007
+LFP,A ciegas,80.5,33.113,0.0,33.113
+LFP,A ciegas,81.0,30.151,0.0,30.151
+LFP,A ciegas,81.5,26.609,0.0,26.609
+LFP,A ciegas,82.0,22.232,0.0,22.232
+LFP,A ciegas,82.5,18.728,0.0,18.728
+LFP,A ciegas,83.0,15.187,0.0,15.187
+LFP,Por el historial,62.5,3.843,3.554,0.289
+LFP,Por el historial,63.0,4.483,4.245,0.238
+LFP,Por el historial,63.5,5.573,4.995,0.579
+LFP,Por el historial,64.0,6.069,5.407,0.662
+LFP,Por el historial,64.5,7.555,6.405,1.15
+LFP,Por el historial,65.0,8.272,6.521,1.751
+LFP,Por el historial,65.5,8.655,6.376,2.278
+LFP,Por el historial,66.0,9.33,6.305,3.025
+LFP,Por el historial,66.5,9.506,6.512,2.994
+LFP,Por el historial,67.0,9.063,6.026,3.037
+LFP,Por el historial,67.5,8.814,5.679,3.135
+LFP,Por el historial,68.0,9.076,6.048,3.027
+LFP,Por el historial,68.5,9.439,6.186,3.253
+LFP,Por el historial,69.0,9.402,6.281,3.121
+LFP,Por el historial,69.5,8.958,6.12,2.838
+LFP,Por el historial,70.0,9.214,6.408,2.806
+LFP,Por el historial,70.5,9.066,6.443,2.623
+LFP,Por el historial,71.0,9.014,6.443,2.571
+LFP,Por el historial,71.5,8.438,5.824,2.614
+LFP,Por el historial,72.0,8.786,5.323,3.463
+LFP,Por el historial,72.5,8.884,4.641,4.243
+LFP,Por el historial,73.0,9.068,3.479,5.589
+LFP,Por el historial,73.5,8.947,3.214,5.733
+LFP,Por el historial,74.0,10.042,4.153,5.89
+LFP,Por el historial,74.5,10.397,4.332,6.066
+LFP,Por el historial,75.0,11.781,4.587,7.194
+LFP,Por el historial,75.5,12.613,5.573,7.04
+LFP,Por el historial,76.0,13.883,6.817,7.066
+LFP,Por el historial,76.5,14.864,8.061,6.803
+LFP,Por el historial,77.0,15.566,8.785,6.781
+LFP,Por el historial,77.5,16.995,9.856,7.139
+LFP,Por el historial,78.0,18.645,10.595,8.05
+LFP,Por el historial,78.5,20.475,11.15,9.326
+LFP,Por el historial,79.0,22.074,11.321,10.752
+LFP,Por el historial,79.5,23.103,10.167,12.936
+LFP,Por el historial,80.0,23.135,7.827,15.308
+LFP,Por el historial,80.5,22.951,7.069,15.882
+LFP,Por el historial,81.0,23.03,6.371,16.659
+LFP,Por el historial,81.5,22.132,5.344,16.788
+LFP,Por el historial,82.0,20.926,4.823,16.103
+LFP,Por el historial,82.5,18.239,3.512,14.728
+LFP,Por el historial,83.0,15.773,3.544,12.229
+LFP,Con la herramienta,62.5,3.422,1.824,1.598
+LFP,Con la herramienta,63.0,3.258,1.689,1.569
+LFP,Con la herramienta,63.5,3.029,1.533,1.496
+LFP,Con la herramienta,64.0,3.043,1.278,1.766
+LFP,Con la herramienta,64.5,3.163,1.384,1.779
+LFP,Con la herramienta,65.0,3.087,1.215,1.872
+LFP,Con la herramienta,65.5,3.694,1.389,2.304
+LFP,Con la herramienta,66.0,3.94,1.486,2.454
+LFP,Con la herramienta,66.5,3.828,1.416,2.412
+LFP,Con la herramienta,67.0,4.156,1.49,2.666
+LFP,Con la herramienta,67.5,4.231,1.431,2.799
+LFP,Con la herramienta,68.0,3.898,1.254,2.644
+LFP,Con la herramienta,68.5,4.282,1.537,2.746
+LFP,Con la herramienta,69.0,4.276,1.359,2.918
+LFP,Con la herramienta,69.5,3.939,1.156,2.783
+LFP,Con la herramienta,70.0,4.121,1.251,2.87
+LFP,Con la herramienta,70.5,4.066,1.297,2.769
+LFP,Con la herramienta,71.0,3.899,1.234,2.665
+LFP,Con la herramienta,71.5,4.128,1.384,2.744
+LFP,Con la herramienta,72.0,4.12,1.359,2.761
+LFP,Con la herramienta,72.5,4.388,1.555,2.833
+LFP,Con la herramienta,73.0,4.878,1.51,3.368
+LFP,Con la herramienta,73.5,5.235,1.7,3.535
+LFP,Con la herramienta,74.0,5.891,2.56,3.331
+LFP,Con la herramienta,74.5,6.953,3.385,3.568
+LFP,Con la herramienta,75.0,8.061,4.039,4.022
+LFP,Con la herramienta,75.5,9.369,5.163,4.206
+LFP,Con la herramienta,76.0,11.193,6.395,4.799
+LFP,Con la herramienta,76.5,12.05,7.313,4.737
+LFP,Con la herramienta,77.0,13.078,8.15,4.928
+LFP,Con la herramienta,77.5,13.903,8.622,5.28
+LFP,Con la herramienta,78.0,14.391,8.584,5.807
+LFP,Con la herramienta,78.5,14.6,8.304,6.296
+LFP,Con la herramienta,79.0,14.127,7.609,6.518
+LFP,Con la herramienta,79.5,13.816,6.899,6.917
+LFP,Con la herramienta,80.0,13.738,6.343,7.395
+LFP,Con la herramienta,80.5,13.767,5.795,7.972
+LFP,Con la herramienta,81.0,14.112,5.422,8.69
+LFP,Con la herramienta,81.5,13.506,4.818,8.687
+LFP,Con la herramienta,82.0,12.654,4.48,8.175
+LFP,Con la herramienta,82.5,11.832,3.649,8.184
+LFP,Con la herramienta,83.0,10.104,2.498,7.606

@@ -1,0 +1,23 @@
+18650 CONTRA POUCH, en NMC que es donde conviven los dos formatos
+==========================================================================
+18650  21321 ciclos, 134 celdas, 3 fuentes
+pouch  2513 ciclos, 165 celdas, 2 fuentes
+
+[1] error en una celda nueva del mismo formato y fuente
+   18650      1.60 puntos   p90  2.34   134 celdas
+   pouch      6.48 puntos   p90 10.18   165 celdas
+
+[2] dejar el formato completo fuera del entrenamiento
+   pouch fuera  modelo  10.25   linea base   9.88   NO le gana
+   18650 fuera  modelo  12.20   linea base   7.37   NO le gana
+
+[3] con el pouch dentro del entrenamiento, que pasa con las 18650
+    se evalua siempre sobre las MISMAS celdas 18650, lo unico que cambia es el entrenamiento
+   entrenando con pouch  error sobre las 18650    1.60 puntos  (63963 ciclos)
+   entrenando sin pouch  error sobre las 18650    1.62 puntos  (63963 ciclos)
+
+[4] escala de cada variable, mediana por formato
+   voltaje_medio_descarga_V     18650       3.261   pouch      3.7363   razon   1.15
+   pendiente_dvdt_media         18650   0.0032742   pouch  0.00015183   razon   0.05
+   pendiente_dvdt_max           18650     0.23803   pouch      0.0226   razon   0.09
+   c_rate_carga                 18650     0.49982   pouch         0.2   razon   0.40

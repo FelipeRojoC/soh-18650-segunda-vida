@@ -1,0 +1,18 @@
+# Entorno con el que se ejecutaron ETL_CP_FelipeRojo.ipynb y Entrenamiento_CP_FelipeRojo.ipynb
+# Python 3.14.6, macOS. Congelado el 16-11-2026.
+# Instalación  python3 -m pip install -r requirements.txt
+
+pandas==3.0.3
+numpy==2.4.6
+scipy==1.18.0
+scikit-learn==1.9.0
+xgboost==3.4.1
+matplotlib==3.11.0
+joblib==1.5.3
+openpyxl==3.1.5
+Pillow==12.3.0
+
+# Para abrir y ejecutar los notebooks
+notebook
+ipykernel
+nbformat==5.10.4

@@ -1,0 +1,5 @@
+conjunto,tramo,n_prueba_sin_isu,rmse,rmse_base
+con ISU,alto 85-70,64167,1.666,3.984
+con ISU,bajo 70-60,2292,6.970,14.695
+sin ISU,alto 85-70,64167,1.681,3.951
+sin ISU,bajo 70-60,2292,7.754,14.926

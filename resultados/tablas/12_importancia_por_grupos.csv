@@ -1,0 +1,22 @@
+quimica,tramo,grupo,n_variables,media,ic_bajo,ic_alto,ranking
+LFP,alto 85-70,pendientes dV/dt,2,2.454,1.668,3.269,1
+LFP,alto 85-70,voltajes de descarga,2,1.445,0.794,2.007,2
+LFP,alto 85-70,fase de voltaje constante,3,1.093,0.545,1.559,3
+LFP,alto 85-70,condiciones de ensayo,2,0.632,0.058,1.152,4
+LFP,bajo 70-60,pendientes dV/dt,2,2.487,1.273,3.704,1
+LFP,bajo 70-60,voltajes de descarga,2,1.55,0.979,2.61,2
+LFP,bajo 70-60,fase de voltaje constante,3,0.969,0.078,2.93,3
+LFP,bajo 70-60,condiciones de ensayo,2,0.304,0.008,0.453,4
+LFP,toda la ventana,pendientes dV/dt,2,3.843,2.861,5.206,1
+LFP,toda la ventana,voltajes de descarga,2,1.741,1.391,2.078,2
+LFP,toda la ventana,fase de voltaje constante,3,1.253,0.557,1.837,3
+LFP,toda la ventana,condiciones de ensayo,2,0.821,0.099,1.4,4
+NMC,alto 85-70,voltaje de descarga,1,2.819,2.538,3.137,1
+NMC,alto 85-70,pendientes dV/dt,2,1.348,1.069,1.678,2
+NMC,alto 85-70,condición de ensayo,1,0.284,0.024,0.58,3
+NMC,bajo 70-60,voltaje de descarga,1,2.4,0.191,4.355,1
+NMC,bajo 70-60,pendientes dV/dt,2,1.909,0.698,3.833,2
+NMC,bajo 70-60,condición de ensayo,1,0.965,-0.145,2.6,3
+NMC,toda la ventana,voltaje de descarga,1,2.976,2.766,3.222,1
+NMC,toda la ventana,pendientes dV/dt,2,1.875,1.493,2.329,2
+NMC,toda la ventana,condición de ensayo,1,0.356,-0.006,0.791,3

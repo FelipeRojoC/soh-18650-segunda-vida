@@ -1,0 +1,23 @@
+CASO DE NEGOCIO SOBRE EL CONJUNTO INTEGRADO
+==========================================================================
+
+NMC   23834 ciclos   299 celdas   5 fuentes
+   modelo final guardado con 4 variables
+
+LFP   81064 ciclos   227 celdas   3 fuentes
+   modelo final guardado con 9 variables
+
+==========================================================================
+Celdas mal clasificadas, promediando todos los umbrales entre 62,5 y 83
+quimica             metodo  rmse  mal_clasificadas_pct  acepta_de_mas_pct  rechaza_de_mas_pct  peor_umbral_pct
+    NMC           A ciegas  5.00                 18.23               9.53                8.70            54.01
+    NMC   Por el historial  3.68                  9.79               5.32                4.47            17.42
+    NMC Con la herramienta  2.59                  6.77               4.07                2.70            12.67
+    LFP           A ciegas  6.84                 26.13              13.14               12.99            54.68
+    LFP   Por el historial  3.52                 12.53               6.25                6.28            23.14
+    LFP Con la herramienta  2.28                  7.55               3.40                4.15            14.60
+
+NMC   a ciegas 18.2%   historial 9.8%   herramienta 6.8%   mejora frente al historial 1.4 veces
+LFP   a ciegas 26.1%   historial 12.5%   herramienta 7.5%   mejora frente al historial 1.7 veces
+
+terminado en 35 s
