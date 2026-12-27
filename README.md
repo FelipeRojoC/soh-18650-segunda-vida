@@ -89,14 +89,21 @@ variables, y entrega el estado de salud estimado, su margen de confianza y el de
 | `--col-tiempo` | nombre de la columna de tiempo | `t_s` |
 | `--col-voltaje` | nombre de la columna de voltaje | `V` |
 | `--col-corriente` | nombre de la columna de corriente | `I_A` |
+| `--temperatura` | temperatura del ensayo, en °C | obligatoria en LFP si no hay columna |
+| `--col-temperatura` | nombre de la columna de temperatura, en °C | alternativa a la anterior |
 | `--demo` | corre un ejemplo con una celda real | |
 
 Si el ciclador nombra las columnas distinto
 
 ```bash
-python3 herramienta/estimar_soh.py --archivo c.csv --quimica LFP --nominal 1.1 \
+python3 herramienta/estimar_soh.py --archivo c.csv --quimica LFP --nominal 1.1 --temperatura 25 \
   --col-tiempo "Test_Time" --col-voltaje "Voltage" --col-corriente "Current"
 ```
+
+Con celdas **LFP** hay que indicar también la temperatura del ensayo, porque ese modelo la usa. Se
+entrega con `--temperatura 25`, que es la consigna de la cámara o la temperatura de la sala, o con
+`--col-temperatura "Aux_Temp"` si el ciclador la registró en una columna. El modelo se entrenó entre
+25 y 50 °C y avisa si el valor queda fuera. Con NMC no hace falta.
 
 **Lo que no hace.** No certifica la celda. El margen es de 2,6 puntos en NMC y 4,2 en LFP, así que
 una celda estimada en 72 puede estar en 68. Sirve para decidir a qué celda se le hace el ensayo

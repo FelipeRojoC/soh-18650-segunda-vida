@@ -12,12 +12,19 @@ USO
     python3 herramienta/estimar_soh.py --archivo ciclo.csv --quimica NMC --nominal 2.0
     python3 herramienta/estimar_soh.py --demo                 # corre un ejemplo real
     python3 herramienta/estimar_soh.py --archivo c.csv --quimica LFP --nominal 1.1 \
+            --temperatura 25 \
             --col-tiempo "Test_Time" --col-voltaje "Voltage" --col-corriente "Current"
 
 QUE ESPERA EL ARCHIVO
     Una fila por muestra, con al menos tres columnas, tiempo en segundos,
     voltaje en voltios y corriente en amperios, positiva en carga y negativa
     en descarga. El ciclo tiene que incluir la carga y la descarga completas.
+
+    En LFP el modelo usa ademas la temperatura del ensayo, en grados Celsius.
+    Se entrega de una de estas dos formas
+        --temperatura 25                 la consigna de la camara o la de la sala
+        --col-temperatura "Aux_Temp"     la columna, si el ciclador la registro
+    En NMC no hace falta, porque ese modelo no la usa.
 
 LO QUE NO HACE, Y HAY QUE SABERLO
     No certifica la celda. El margen es de 2,3 a 4,2 puntos de salud, asi que
@@ -32,6 +39,9 @@ import pandas as pd
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELOS = os.path.join(RAIZ, "modelos")
+
+# temperaturas que aparecen en los ciclos LFP con que se entreno el modelo
+TEMP_LFP = (25.0, 50.0)
 
 # margen medido, percentil 90 del error absoluto en celdas 18650 nunca vistas
 MARGEN = {"NMC": 2.6, "LFP": 4.2}
@@ -55,7 +65,7 @@ def definiciones_etl():
     return G["features_ciclo"], G["TOL_CV_V"], G["SALTO_MAX_S"]
 
 
-def leer(ruta, c_t, c_v, c_i):
+def leer(ruta, c_t, c_v, c_i, c_temp=None, temperatura=None):
     for sep in (",", ";", "\t"):
         try:
             d = pd.read_csv(ruta, sep=sep)
@@ -65,19 +75,25 @@ def leer(ruta, c_t, c_v, c_i):
             continue
     else:
         sys.exit(f"ERROR, no se pudo leer {ruta}")
-    faltan = [c for c in (c_t, c_v, c_i) if c not in d.columns]
+    faltan = [c for c in (c_t, c_v, c_i, c_temp) if c is not None and c not in d.columns]
     if faltan:
         sys.exit(f"ERROR, faltan columnas {faltan}.\nEl archivo tiene {list(d.columns)[:12]}")
     x = d[[c_t, c_v, c_i]].copy()
     x.columns = ["t_s", "V", "I_A"]
-    x = x.apply(pd.to_numeric, errors="coerce").dropna().sort_values("t_s")
+    # la temperatura va aparte del dropna, un sensor con huecos no debe botar muestras
+    if c_temp is not None:
+        x["T_C"] = d[c_temp]
+    else:
+        x["T_C"] = np.nan if temperatura is None else temperatura
+    x = x.apply(pd.to_numeric, errors="coerce").dropna(subset=["t_s", "V", "I_A"]).sort_values("t_s")
     x = x[np.concatenate([[True], np.diff(x.t_s.to_numpy()) > 0])]
-    x["T_C"] = np.nan
     return x
 
 
 def variables(x, quimica, nominal, features_ciclo, TOL_CV_V, SALTO_MAX_S):
     f = features_ciclo(x, quimica)
+    # la ETL la llama temperatura_media_C y el modelo la espera como temperatura_C
+    f["temperatura_C"] = f.get("temperatura_media_C", np.nan)
     t, V, I = x.t_s.to_numpy(), x.V.to_numpy(float), x.I_A.to_numpy(float)
     car = I > 0
     if car.sum() >= 10:
@@ -108,6 +124,10 @@ def main():
     ap.add_argument("--nominal", type=float, help="capacidad nominal de placa, en Ah")
     ap.add_argument("--col-tiempo", default="t_s"); ap.add_argument("--col-voltaje", default="V")
     ap.add_argument("--col-corriente", default="I_A")
+    g = ap.add_mutually_exclusive_group()
+    g.add_argument("--temperatura", type=float,
+                   help="temperatura del ensayo en grados Celsius, obligatoria en LFP si no hay columna")
+    g.add_argument("--col-temperatura", help="columna con la temperatura medida, en grados Celsius")
     ap.add_argument("--demo", action="store_true", help="corre un ejemplo con datos reales")
     a = ap.parse_args()
 
@@ -117,8 +137,13 @@ def main():
     if not (a.archivo and a.quimica and a.nominal):
         ap.error("hacen falta --archivo, --quimica y --nominal, o bien --demo")
 
+    if a.quimica == "LFP" and a.temperatura is None and not a.col_temperatura:
+        ap.error("en LFP el modelo usa la temperatura del ensayo. Agrega --temperatura 25 "
+                 "con la que corresponda, o --col-temperatura con el nombre de la columna")
+
     features_ciclo, TOL, SALTO = definiciones_etl()
-    x = leer(a.archivo, a.col_tiempo, a.col_voltaje, a.col_corriente)
+    x = leer(a.archivo, a.col_tiempo, a.col_voltaje, a.col_corriente,
+             a.col_temperatura, a.temperatura)
     print(f"leidas {len(x)} muestras, de {x.t_s.min():.0f} a {x.t_s.max():.0f} s")
     f = variables(x, a.quimica, a.nominal, features_ciclo, TOL, SALTO)
 
@@ -127,7 +152,10 @@ def main():
     faltan = [v for v in vs if v not in f or not np.isfinite(f.get(v, np.nan))]
     if faltan:
         print(f"\nERROR, no se pudieron calcular estas variables  {faltan}")
-        print("Revisa que el ciclo incluya la carga y la descarga completas.")
+        if "temperatura_C" in faltan:
+            print("La columna de temperatura no tiene valores numericos. Usa --temperatura.")
+        if faltan != ["temperatura_C"]:
+            print("Revisa que el ciclo incluya la carga y la descarga completas.")
         sys.exit(1)
     fila = pd.DataFrame([{v: f[v] for v in vs}])
     soh = float(p["modelo"].predict(fila)[0])
@@ -149,6 +177,11 @@ def informe(quimica, vs, fila, soh, m):
     print("    el ensayo completo de capacidad.")
     print(f"    Vale solo si la celda viene de un proveedor representado en el")
     print(f"    entrenamiento. Si no, recalibra con celdas propias.")
+    if "temperatura_C" in vs:
+        T = float(fila["temperatura_C"].iloc[0])
+        if not TEMP_LFP[0] <= T <= TEMP_LFP[1]:
+            print(f"    OJO, {T:.1f} grados queda fuera de los {TEMP_LFP[0]:.0f} a {TEMP_LFP[1]:.0f} grados Celsius con que")
+            print("    se entreno el modelo. Revisa la unidad, o toma la estimacion con cautela.")
     if soh > 85 or soh < 60:
         print("    OJO, la estimacion cae fuera de la ventana 85 a 60 % en que se")
         print("    entreno el modelo, asi que es menos confiable.")
