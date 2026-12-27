@@ -45,10 +45,12 @@ TEMP_LFP = (25.0, 50.0)
 
 # margen medido, percentil 90 del error absoluto en celdas 18650 nunca vistas
 MARGEN = {"NMC": 2.6, "LFP": 4.2}
-DESTINOS = [(85, None, "Reutilizable directo"),
-            (70, 85, "Uso condicionado, operar entre 20% y 80%"),
-            (60, 70, "Uso condicionado con seguimiento"),
-            (None, 60, "Reciclaje")]
+
+# umbrales de decision, (reciclaje bajo, apta desde), medidos en celdas 18650
+# nunca vistas. No estan en 70 porque dejan margen para el error del modelo.
+#   apta desde       99% de las estimaciones junto al umbral tenia SoH real de 70 o mas
+#   reciclaje bajo   95% o mas de las estimaciones junto al umbral tenia SoH real menor que 70
+UMBRALES = {"NMC": (64.5, 72.0), "LFP": (65.5, 74.0)}
 
 
 def definiciones_etl():
@@ -111,11 +113,14 @@ def variables(x, quimica, nominal, features_ciclo, TOL_CV_V, SALTO_MAX_S):
     return f
 
 
-def destino(soh):
-    for lo, hi, nom in DESTINOS:
-        if (lo is None or soh >= lo) and (hi is None or soh < hi):
-            return nom
-    return "fuera de rango"
+def destino(soh, quimica):
+    bajo, alto = UMBRALES[quimica]
+    s = round(soh, 1)      # se decide con el mismo valor que se muestra
+    if s >= alto:
+        return "Apta para segunda vida, operar entre 20% y 80%"
+    if s < bajo:
+        return "Reciclaje"
+    return "Ensayo completo antes de decidir"
 
 
 def main():
@@ -167,7 +172,8 @@ def informe(quimica, vs, fila, soh, m):
     print("\n" + "=" * 62)
     print(f"  ESTADO DE SALUD ESTIMADO     {soh:5.1f} %")
     print(f"  Margen, 9 de cada 10 casos   entre {soh-m:.1f} y {soh+m:.1f} %")
-    print(f"  Destino sugerido             {destino(soh)}")
+    print(f"  Destino sugerido             {destino(soh, quimica)}")
+    print(f"  Regla en {quimica}                 apta desde {UMBRALES[quimica][1]:.1f}, reciclaje bajo {UMBRALES[quimica][0]:.1f}")
     print("=" * 62)
     print("\n  variables calculadas")
     for v in vs:

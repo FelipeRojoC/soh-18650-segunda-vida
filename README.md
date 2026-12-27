@@ -77,7 +77,8 @@ variables, y entrega el estado de salud estimado, su margen de confianza y el de
 ==============================================================
   ESTADO DE SALUD ESTIMADO      78.3 %
   Margen, 9 de cada 10 casos   entre 74.1 y 82.5 %
-  Destino sugerido             Uso condicionado, operar entre 20% y 80%
+  Destino sugerido             Apta para segunda vida, operar entre 20% y 80%
+  Regla en LFP                 apta desde 74.0, reciclaje bajo 65.5
 ==============================================================
 ```
 
@@ -104,6 +105,17 @@ Con celdas **LFP** hay que indicar también la temperatura del ensayo, porque es
 entrega con `--temperatura 25`, que es la consigna de la cámara o la temperatura de la sala, o con
 `--col-temperatura "Aux_Temp"` si el ciclador la registró en una columna. El modelo se entrenó entre
 25 y 50 °C y avisa si el valor queda fuera. Con NMC no hace falta.
+
+El destino sale de comparar el SoH estimado con dos umbrales por química.
+
+| Química | Apta para segunda vida | Ensayo completo antes de decidir | Reciclaje |
+|---|---|---|---|
+| NMC | desde 72,0% | entre 64,5% y 72,0% | bajo 64,5% |
+| LFP | desde 74,0% | entre 65,5% y 74,0% | bajo 65,5% |
+
+No están en el 70% redondo porque dejan margen para el error del modelo. Entre las celdas 18650 no
+vistas con una estimación junto al umbral de aceptación, el 99% tenía un SoH real de 70% o más. En
+formato pouch la regla no está validada.
 
 **Lo que no hace.** No certifica la celda. El margen es de 2,6 puntos en NMC y 4,2 en LFP, así que
 una celda estimada en 72 puede estar en 68. Sirve para decidir a qué celda se le hace el ensayo
@@ -138,9 +150,12 @@ sale el régimen con que conviene operarla y cuántos años rinde en él.
 
 ![Árbol de decisión](resultados/figuras/Figura_6_1_arbol_de_decision.png)
 
-El primer nivel usa dos umbrales de estado de salud, que son 72,0% y 64,5% en NMC y 73,0% y 65,5% en
-LFP. El segundo mira cómo se degradó la celda en su primer uso. Con eso resuelve el **96,9% de los
-casos en NMC y el 70,4% en LFP** sin necesidad de un ensayo adicional.
+El primer nivel usa dos umbrales de estado de salud, que son 72,0% y 64,5% en NMC y 74,0% y 65,5% en
+LFP. El segundo mira cómo se degradó la celda en su primer uso. En celdas 18650, los umbrales
+resuelven el **97,2% de los ciclos en NMC y el 79,5% en LFP** sin necesidad de un ensayo adicional.
+
+La figura todavía muestra 73,0% para LFP. Ese valor da una confianza de 95% y el de 74,0%, que es el
+que usa la herramienta, da 99%.
 
 Los umbrales dejan margen de error del modelo, por eso no están en el 70% redondo.
 

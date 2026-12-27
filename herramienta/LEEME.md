@@ -28,6 +28,17 @@ entrega con `--temperatura 25`, que es la consigna de la cámara o la temperatur
 `--col-temperatura "Aux_Temp"` si el ciclador la registró en una columna. El modelo se entrenó entre
 25 y 50 °C y avisa si el valor queda fuera. Con NMC no hace falta.
 
+El destino sale de comparar el SoH estimado con dos umbrales por química.
+
+| Química | Apta para segunda vida | Ensayo completo antes de decidir | Reciclaje |
+|---|---|---|---|
+| NMC | desde 72,0% | entre 64,5% y 72,0% | bajo 64,5% |
+| LFP | desde 74,0% | entre 65,5% y 74,0% | bajo 65,5% |
+
+No están en el 70% redondo porque dejan margen para el error del modelo. Entre las celdas 18650 no
+vistas con una estimación junto al umbral de aceptación, el 99% tenía un SoH real de 70% o más. En
+formato pouch la regla no está validada.
+
 **Lo que no hace.** No certifica la celda. El margen es de 2,6 puntos en NMC y 4,2 en LFP, así que
 una celda estimada en 72 puede estar en 68. Sirve para decidir a qué celda se le hace el ensayo
 completo, no para reemplazarlo.
