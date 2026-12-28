@@ -92,6 +92,7 @@ variables, y entrega el estado de salud estimado, su margen de confianza y el de
 | `--col-corriente` | nombre de la columna de corriente | `I_A` |
 | `--temperatura` | temperatura del ensayo, en °C | obligatoria en LFP si no hay columna |
 | `--col-temperatura` | nombre de la columna de temperatura, en °C | alternativa a la anterior |
+| `--modelo` | modelo propio hecho con `recalibrar.py` | el modelo entregado |
 | `--demo` | corre un ejemplo con una celda real | |
 
 Si el ciclador nombra las columnas distinto
@@ -123,18 +124,59 @@ completo, no para reemplazarlo.
 
 ### 2. Recalibrar con celdas propias
 
+Hay dos formas de entregarle los datos.
+
+**Con los archivos del ciclador**, que es la más simple. Se arma una lista con una fila por archivo,
+donde cada archivo es un ciclo completo de carga y descarga. En LFP se agrega la columna temperatura.
+
+```
+archivo,celda,temperatura
+celda01_ciclo001.csv,01,25
+celda01_ciclo050.csv,01,25
+celda02_ciclo001.csv,02,25
+```
+
+```bash
+python3 herramienta/recalibrar.py --lista mis_ciclos.csv --quimica NMC --nominal 2.0
+```
+
+El programa calcula las variables y el SoH de cada ciclo. Acepta las mismas opciones `--col-...` que
+`estimar_soh.py`.
+
+**Con las variables ya calculadas**, un CSV por celda.
+
 ```bash
 python3 herramienta/recalibrar.py --carpeta mis_celdas --quimica NMC
 ```
 
-Entrena un modelo nuevo con las celdas del laboratorio, mide su error con validación cruzada y lo
-guarda.
+Entrena un modelo con las celdas del laboratorio, mide su error en celdas que no participaron y lo
+guarda junto con su margen y sus propios umbrales de decisión. Después se usa así.
+
+```bash
+python3 herramienta/estimar_soh.py --archivo ciclo.csv --quimica NMC --nominal 2.0 --modelo mis_celdas/modelo_propio_NMC.joblib
+```
+
+Abre solo modelos hechos por tu laboratorio, porque un archivo `.joblib` ajeno puede ejecutar código.
+
+**Cuántas mediciones por celda.** Cada celda tiene que medirse varias veces mientras se degrada entre
+85% y 60%. Con 20 celdas, medidas repartidas en ese recorrido y seis laboratorios (12 celdas en
+Ampère-Lyon), el error fue el siguiente.
+
+| Mediciones por celda | Error | Qué permite |
+|---|---|---|
+| 2 | 2,6 a 7,0 | no alcanza |
+| 5 | 1,9 a 3,5 | empieza a servir |
+| **10** | **1,9 a 3,0** | **casi lo mismo que con todas** |
+
+Medir cada celda una sola vez no sirve para recalibrar.
 
 | Argumento | Qué es | Por omisión |
 |---|---|---|
-| `--carpeta` | carpeta con un CSV por celda | obligatorio |
+| `--lista` | CSV con las columnas archivo y celda | una de las dos |
+| `--carpeta` | carpeta con un CSV por celda | una de las dos |
+| `--nominal` | capacidad nominal en Ah | obligatorio con `--lista` |
 | `--quimica` | `NMC` o `LFP` | obligatorio |
-| `--salida` | dónde guardar el modelo | `<carpeta>/modelo_propio_<quimica>.joblib` |
+| `--salida` | dónde guardar el modelo | junto a los datos, `modelo_propio_<quimica>.joblib` |
 
 **Este paso no es opcional si las celdas vienen de un proveedor nuevo.** Está medido y explicado en
 los límites, más abajo.

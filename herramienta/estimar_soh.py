@@ -26,6 +26,13 @@ QUE ESPERA EL ARCHIVO
         --col-temperatura "Aux_Temp"     la columna, si el ciclador la registro
     En NMC no hace falta, porque ese modelo no la usa.
 
+MODELO PROPIO
+    Con --modelo se usa un modelo hecho con recalibrar.py en vez del entregado.
+    El margen y los umbrales salen entonces de las celdas del laboratorio.
+        python3 herramienta/estimar_soh.py --archivo ciclo.csv --quimica NMC \
+                --nominal 2.0 --modelo mis_celdas/modelo_propio_NMC.joblib
+    Abre solo modelos hechos por tu laboratorio, un .joblib ajeno puede ejecutar codigo.
+
 LO QUE NO HACE, Y HAY QUE SABERLO
     No certifica la celda. El margen es de 2,3 a 4,2 puntos de salud, asi que
     una celda estimada en 72 puede estar en 68. Sirve para decidir a que celda
@@ -113,8 +120,26 @@ def variables(x, quimica, nominal, features_ciclo, TOL_CV_V, SALTO_MAX_S):
     return f
 
 
-def destino(soh, quimica):
-    bajo, alto = UMBRALES[quimica]
+def cargar_modelo(ruta, quimica):
+    """Devuelve el paquete del modelo con su margen y sus umbrales."""
+    import joblib
+    if ruta is None:
+        p = joblib.load(os.path.join(MODELOS, f"modelo_final_{quimica}.joblib"))
+        return dict(p, margen=MARGEN[quimica], umbrales=UMBRALES[quimica], propio=False)
+    if not os.path.isfile(ruta):
+        sys.exit(f"ERROR, no existe el modelo {ruta}")
+    p = joblib.load(ruta)
+    faltan = [k for k in ("modelo", "variables", "quimica", "margen", "umbrales")
+              if not isinstance(p, dict) or k not in p]
+    if faltan:
+        sys.exit(f"ERROR, al modelo le faltan {faltan}. Vuelve a crearlo con recalibrar.py")
+    if p["quimica"] != quimica:
+        sys.exit(f"ERROR, el modelo es de {p['quimica']} y pediste {quimica}")
+    return dict(p, propio=True)
+
+
+def destino(soh, umbrales):
+    bajo, alto = umbrales
     s = round(soh, 1)      # se decide con el mismo valor que se muestra
     if s >= alto:
         return "Apta para segunda vida, operar entre 20% y 80%"
@@ -133,16 +158,17 @@ def main():
     g.add_argument("--temperatura", type=float,
                    help="temperatura del ensayo en grados Celsius, obligatoria en LFP si no hay columna")
     g.add_argument("--col-temperatura", help="columna con la temperatura medida, en grados Celsius")
+    ap.add_argument("--modelo", help="modelo propio creado con recalibrar.py")
     ap.add_argument("--demo", action="store_true", help="corre un ejemplo con datos reales")
     a = ap.parse_args()
 
-    import joblib
     if a.demo:
-        return demo(joblib)
+        return demo()
     if not (a.archivo and a.quimica and a.nominal):
         ap.error("hacen falta --archivo, --quimica y --nominal, o bien --demo")
 
-    if a.quimica == "LFP" and a.temperatura is None and not a.col_temperatura:
+    p = cargar_modelo(a.modelo, a.quimica)
+    if "temperatura_C" in p["variables"] and a.temperatura is None and not a.col_temperatura:
         ap.error("en LFP el modelo usa la temperatura del ensayo. Agrega --temperatura 25 "
                  "con la que corresponda, o --col-temperatura con el nombre de la columna")
 
@@ -152,7 +178,6 @@ def main():
     print(f"leidas {len(x)} muestras, de {x.t_s.min():.0f} a {x.t_s.max():.0f} s")
     f = variables(x, a.quimica, a.nominal, features_ciclo, TOL, SALTO)
 
-    p = joblib.load(os.path.join(MODELOS, f"modelo_final_{a.quimica}.joblib"))
     vs = p["variables"]
     faltan = [v for v in vs if v not in f or not np.isfinite(f.get(v, np.nan))]
     if faltan:
@@ -164,26 +189,34 @@ def main():
         sys.exit(1)
     fila = pd.DataFrame([{v: f[v] for v in vs}])
     soh = float(p["modelo"].predict(fila)[0])
-    m = MARGEN[a.quimica]
-    informe(a.quimica, vs, fila, soh, m)
+    informe(p, a.quimica, vs, fila, soh)
 
 
-def informe(quimica, vs, fila, soh, m):
+def informe(p, quimica, vs, fila, soh):
+    m, umbrales = p["margen"], p["umbrales"]
     print("\n" + "=" * 62)
     print(f"  ESTADO DE SALUD ESTIMADO     {soh:5.1f} %")
     print(f"  Margen, 9 de cada 10 casos   entre {soh-m:.1f} y {soh+m:.1f} %")
-    print(f"  Destino sugerido             {destino(soh, quimica)}")
-    print(f"  Regla en {quimica}                 apta desde {UMBRALES[quimica][1]:.1f}, reciclaje bajo {UMBRALES[quimica][0]:.1f}")
+    print(f"  Destino sugerido             {destino(soh, umbrales)}")
+    print(f"  Regla en {quimica}                 apta desde {umbrales[1]:.1f}, reciclaje bajo {umbrales[0]:.1f}")
     print("=" * 62)
+    if p["propio"]:
+        print(f"\n  modelo propio, hecho con {p.get('celdas', '?')} celdas y {p.get('ciclos', '?')} mediciones")
     print("\n  variables calculadas")
     for v in vs:
         print(f"    {v:28} {fila[v].iloc[0]:12.5g}")
     print("\n  AVISOS")
     print("    Esta estimacion NO certifica la celda. Para certificar hace falta")
     print("    el ensayo completo de capacidad.")
-    print(f"    Vale solo si la celda viene de un proveedor representado en el")
-    print(f"    entrenamiento. Si no, recalibra con celdas propias.")
-    if "temperatura_C" in vs:
+    if p["propio"]:
+        print("    Vale solo para celdas del mismo tipo y ensayadas igual que las que")
+        print("    se usaron para recalibrar.")
+        for aviso in p.get("avisos", []):
+            print(f"    OJO, {aviso}")
+    else:
+        print("    Vale solo si la celda viene de un proveedor representado en el")
+        print("    entrenamiento. Si no, recalibra con celdas propias.")
+    if "temperatura_C" in vs and not p["propio"]:
         T = float(fila["temperatura_C"].iloc[0])
         if not TEMP_LFP[0] <= T <= TEMP_LFP[1]:
             print(f"    OJO, {T:.1f} grados queda fuera de los {TEMP_LFP[0]:.0f} a {TEMP_LFP[1]:.0f} grados Celsius con que")
@@ -193,11 +226,11 @@ def informe(quimica, vs, fila, soh, m):
         print("    entreno el modelo, asi que es menos confiable.")
 
 
-def demo(joblib):
+def demo():
     print("MODO DEMOSTRACION, con una celda real del conjunto\n")
     d = pd.read_csv(os.path.join(RAIZ, "datos", "datasetglobal.csv"), low_memory=False)
     for q in ("NMC", "LFP"):
-        p = joblib.load(os.path.join(MODELOS, f"modelo_final_{q}.joblib"))
+        p = cargar_modelo(None, q)
         vs = p["variables"]
         g = d[(d.quimica == q)].dropna(subset=vs + ["soh_pct"])
         s = g.sample(1, random_state=7).iloc[0]
@@ -205,7 +238,7 @@ def demo(joblib):
         soh = float(p["modelo"].predict(fila)[0])
         print(f"--- {q}, celda {s.celda} de {s.fuente}, ciclo {int(s.ciclo)} ---")
         print(f"    valor real de laboratorio  {s.soh_pct:.1f} %")
-        informe(q, vs, fila, soh, MARGEN[q])
+        informe(p, q, vs, fila, soh)
         print()
 
 
